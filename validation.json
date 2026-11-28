@@ -1,0 +1,12 @@
+{
+  "fullDiscEpisode": true,
+  "real3D": true,
+  "originalTechnobuntRace": true,
+  "castle": true,
+  "animatedRacers": true,
+  "spectators": 36,
+  "fullRaceBeforeSuccess": true,
+  "rendererState": true,
+  "restart": true,
+  "mobile": true
+}
