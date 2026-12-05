@@ -1,6 +1,6 @@
 /* 3D-мультик «Гонки пылесосов. Замковая трасса» из заставки «Технобунта».
    Те же модели, трибуны, камеры и обгон. Отдельная сцена на экране телевизора. */
-const CastleRaceCartoon=(()=>{
+const CastleRaceOnly=(()=>{
  const plastic=c=>new THREE.MeshStandardMaterial({color:c,metalness:.35,roughness:.28});
  const metalM=c=>new THREE.MeshStandardMaterial({color:c,metalness:.95,roughness:.18});
  const glassM=c=>new THREE.MeshStandardMaterial({color:c,metalness:.1,roughness:.05,transparent:true,opacity:.55});
@@ -189,3 +189,5 @@ function гонкаКадр(t, dt) {                            // t — сек�
  function render(t,dt){const target=renderer.getRenderTarget(),viewport=new THREE.Vector4(),scissor=new THREE.Vector4(),scissorTest=renderer.getScissorTest();renderer.getViewport(viewport);renderer.getScissor(scissor);renderer.setScissorTest(false);try{гонкаКадр(t,dt);}finally{renderer.setRenderTarget(target);renderer.setViewport(viewport);renderer.setScissor(scissor);renderer.setScissorTest(scissorTest);}}
  return {start(){elapsed=0;renderWait=0;render(0,0);return ГОН.цель.texture;},tick(dt){elapsed=(elapsed+dt)%21;renderWait+=dt;if(renderWait>=.06){render(elapsed,renderWait);renderWait=0;}},get info(){return {title:'Гонки пылесосов. Замковая трасса',elapsed,scene:!!ГОН.сцена,blue:ГОН.синий?.position.toArray(),red:ГОН.красный?.position.toArray(),spectators:ГОН.зрители.length,texture:ГОН.цель?.texture.uuid};}};
 })();
+
+const CastleRaceCartoon=NightTV.wrap(CastleRaceOnly,THREE);
