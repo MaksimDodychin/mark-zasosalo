@@ -210,6 +210,19 @@ body.вдвоём #шум{top:auto;bottom:170px;left:60px}
 })();
 
 </script>
+<style data-compact-notices>
+/* Сообщения о находках и событиях оставляют центр игры свободным. */
+body #bigMsg {
+ top:calc(env(safe-area-inset-top, 0px) + 60px) !important; bottom:auto !important;
+ left:50% !important; right:auto !important; transform:translateX(-50%) !important;
+ width:max-content; min-width:0; max-width:min(420px, calc(100vw - 32px)); box-sizing:border-box;
+ margin:0; padding:7px 12px; border-radius:12px; border:1px solid #ffffff30;
+ background:#101827e8; font:700 clamp(13px, 1.8vw, 16px)/1.35 system-ui, sans-serif !important;
+ text-shadow:0 1px 3px #0008; letter-spacing:0; text-align:center; white-space:pre-line;
+ pointer-events:none !important; overflow-wrap:anywhere; overflow:hidden; max-height:80px;
+ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3;
+}
+</style>
 </head>
 <body>
 <div id="menu">
